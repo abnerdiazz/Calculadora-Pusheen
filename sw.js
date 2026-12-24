@@ -1,6 +1,6 @@
 // Service worker: la calculadora funciona sin internet.
 // Si cambia algún archivo, suba el número de VERSION para que se actualice.
-const VERSION = 'pusheen-calc-v4';
+const VERSION = 'pusheen-calc-v5';
 const ARCHIVOS = [
   './',
   './index.html',

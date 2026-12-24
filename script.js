@@ -377,6 +377,12 @@ const pan = $('#pantalla');
 pan.addEventListener('pointerdown', e => { sx = e.clientX; });
 pan.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 40) backspace(); sx = null; });
 addEventListener('resize', fit);
+// Sin zoom ni deslizamiento (iPhone ignora user-scalable, por eso se bloquea aquí también)
+['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
+document.addEventListener('touchmove', e => { if (!e.target.closest('#histLista')) e.preventDefault(); }, { passive: false });
+document.addEventListener('dblclick', e => e.preventDefault());
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
 render();
