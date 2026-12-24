@@ -92,10 +92,13 @@ header { display: flex; align-items: center; justify-content: space-between; fle
 
 /* Retrato sin científica: teclas redondas como en el iPhone y pantalla grande */
 #app:not(.sci) #pantalla { flex: 1 1 auto; }
-#app:not(.sci) #basic { flex: 0 0 auto; aspect-ratio: 4 / 5; width: min(100%, calc((100dvh - 250px) * 0.8)); margin: 0 auto; }
+#app:not(.sci) #basic { flex: 0 0 auto; aspect-ratio: 4 / 5; width: min(100%, calc((100dvh - 280px) * 0.8)); margin: 0 auto; }
 #app:not(.sci) #main { font-size: 64px; }
 #app:not(.sci) #sticker { height: 80px; top: -54px; }
 #app:not(.sci) #pantalla { margin-top: 50px; }
+
+#pie { display: none; flex: 0 0 auto; text-align: center; font-size: .82rem; color: var(--marron2); }
+#app:not(.sci) #pie { display: block; }
 
 /* ---------- Historial ---------- */
 #hist {
@@ -127,6 +130,7 @@ header { display: flex; align-items: center; justify-content: space-between; fle
   #teclado { min-height: 0; }
   #app:not(.sci) #basic { flex: 4 1 0; aspect-ratio: auto; width: auto; margin: 0; }
   #app:not(.sci) #pantalla { flex: 0 0 auto; }
+  #app:not(.sci) #pie { display: none; }
   #app:not(.sci) #main { font-size: 44px; }
   #app:not(.sci) #sticker { height: 50px; top: -32px; }
   #pantalla, #app:not(.sci) #pantalla { min-height: 0; padding-top: 6px; padding-bottom: 6px; margin-top: 30px; }
