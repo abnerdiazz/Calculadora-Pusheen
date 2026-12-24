@@ -1,6 +1,6 @@
 // Service worker: la calculadora funciona sin internet.
 // Si cambia algún archivo, suba el número de VERSION para que se actualice.
-const VERSION = 'pusheen-calc-v1';
+const VERSION = 'pusheen-calc-v3';
 const ARCHIVOS = [
   './',
   './index.html',
@@ -12,6 +12,14 @@ const ARCHIVOS = [
   './fonts/quicksand-latin-500-normal.woff2',
   './img/pusheen-corazon-manos.png',
   './img/pusheen-corazon.png',
+  './img/pusheen-cupcake.png',
+  './img/pusheen-pareja-corazon.png',
+  './img/pusheen-lentes.png',
+  './img/pusheen-carta.png',
+  './img/pusheen-regalo.png',
+  './img/pusheen-flores.png',
+  './img/pusheen-maceta.png',
+
   './img/pusheen-desayuno.png',
   './img/pusheen-dormido.png',
   './img/pusheen-familia.png',

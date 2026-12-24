@@ -338,7 +338,8 @@ $('#histBorrar').addEventListener('click', () => { history = []; guardar('pc_his
 $('#btnSci').addEventListener('click', () => { app.classList.toggle('sci'); guardar('pc_sci', app.classList.contains('sci')); setTimeout(fit, 50); });
 if (leer('pc_sci', false)) app.classList.add('sci');
 
-const STICKERS = ['pusheen-corazon', 'pusheen-corazon-manos', 'pusheen-patitas', 'pusheen-globos', 'pusheen-familia', 'pusheen-desayuno'];
+const STICKERS = ['pusheen-corazon', 'pusheen-corazon-manos', 'pusheen-patitas', 'pusheen-globos', 'pusheen-familia', 'pusheen-desayuno',
+  'pusheen-cupcake', 'pusheen-pareja-corazon', 'pusheen-lentes', 'pusheen-carta', 'pusheen-regalo', 'pusheen-flores', 'pusheen-maceta'];
 STICKERS.forEach(n => { const i = new Image(); i.src = `img/${n}.png`; });
 let ultimoSticker = 0;
 function celebrar() {
