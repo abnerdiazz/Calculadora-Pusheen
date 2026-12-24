@@ -14,11 +14,12 @@
 html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: none; }
 html { position: fixed; inset: 0; width: 100%; }
 body { position: fixed; inset: 0; width: 100%; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; }
+html {
+  background: url('img/fondo-huellitas.png') 0 0 / 120px 120px, linear-gradient(160deg, var(--fondo1), var(--fondo2));
+}
 body {
   font-family: 'Quicksand', system-ui, sans-serif; color: var(--marron);
-  background:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90'><text x='8' y='34' font-size='18' opacity='.22'>🐾</text><text x='52' y='78' font-size='16' opacity='.2'>💗</text></svg>"),
-    linear-gradient(160deg, var(--fondo1), var(--fondo2));
+  background: transparent;
   user-select: none; -webkit-user-select: none; touch-action: none;
 }
 #app {

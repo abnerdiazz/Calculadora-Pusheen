@@ -1,6 +1,6 @@
 // Service worker: la calculadora funciona sin internet.
 // Si cambia algún archivo, suba el número de VERSION para que se actualice.
-const VERSION = 'pusheen-calc-v6';
+const VERSION = 'pusheen-calc-v8';
 const ARCHIVOS = [
   './',
   './index.html',
@@ -11,6 +11,7 @@ const ARCHIVOS = [
   './fonts/quicksand-latin-400-normal.woff2',
   './fonts/quicksand-latin-500-normal.woff2',
   './img/pusheen-corazon-manos.png',
+  './img/fondo-huellitas.png',
   './img/pusheen-corazon.png',
   './img/pusheen-cupcake.png',
   './img/pusheen-pareja-corazon.png',
@@ -50,7 +51,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    fetch(e.request).then(res => {
+    fetch(e.request, { cache: 'no-cache' }).then(res => {
       const copia = res.clone();
       caches.open(VERSION).then(c => c.put(e.request, copia)).catch(() => {});
       return res;
