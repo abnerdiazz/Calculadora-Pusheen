@@ -11,7 +11,8 @@
   --fondo1: #fbd3e0; --fondo2: #fdeedd;
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; touch-action: none; }
+html { position: fixed; inset: 0; width: 100%; }
 body { position: fixed; inset: 0; width: 100%; -webkit-touch-callout: none; -webkit-text-size-adjust: 100%; }
 body {
   font-family: 'Quicksand', system-ui, sans-serif; color: var(--marron);

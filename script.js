@@ -1,5 +1,6 @@
 (() => {
 'use strict';
+const hadSW = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
 const $ = s => document.querySelector(s);
 const elMain = $('#main'), elExpr = $('#expr'), elSticker = $('#sticker');
 const bMem = $('#bMem'), bAng = $('#bAng'), app = $('#app');
@@ -380,11 +381,16 @@ addEventListener('resize', fit);
 // Sin zoom ni deslizamiento (iPhone ignora user-scalable, por eso se bloquea aquí también)
 ['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault()));
 document.addEventListener('touchmove', e => { if (!e.target.closest('#histLista')) e.preventDefault(); }, { passive: false });
+document.addEventListener('touchstart', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
 document.addEventListener('dblclick', e => e.preventDefault());
 document.addEventListener('contextmenu', e => e.preventDefault());
 document.addEventListener('wheel', e => { if (e.ctrlKey) e.preventDefault(); }, { passive: false });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 
 render();
-if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+if ('serviceWorker' in navigator) {
+  addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  let recargado = false;                       // al salir una versión nueva, se recarga sola una vez
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (recargado || !hadSW) return; recargado = true; location.reload(); });
+}
 })();

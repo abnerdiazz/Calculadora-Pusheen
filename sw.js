@@ -1,6 +1,6 @@
 // Service worker: la calculadora funciona sin internet.
 // Si cambia algún archivo, suba el número de VERSION para que se actualice.
-const VERSION = 'pusheen-calc-v5';
+const VERSION = 'pusheen-calc-v6';
 const ARCHIVOS = [
   './',
   './index.html',
@@ -46,7 +46,14 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 });
+// Primero la red (así siempre ve la versión nueva); si no hay internet, usa lo guardado.
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).catch(() => caches.match('./index.html'))));
+  e.respondWith(
+    fetch(e.request).then(res => {
+      const copia = res.clone();
+      caches.open(VERSION).then(c => c.put(e.request, copia)).catch(() => {});
+      return res;
+    }).catch(() => caches.match(e.request).then(hit => hit || caches.match('./index.html')))
+  );
 });
