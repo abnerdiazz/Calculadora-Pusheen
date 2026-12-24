@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Calculadora Pusheen 💗</title>
+<meta name="theme-color" content="#f9c6d6">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pusheen Calc">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="titulo">Calculadora <b>Pusheen</b> 💗</div>
+    <div class="acciones">
+      <button id="btnSci" class="chip" type="button" aria-label="Modo científico">fx</button>
+      <button id="btnHist" class="chip" type="button" aria-label="Historial">🕐</button>
+    </div>
+  </header>
+
+  <section id="pantalla" aria-live="polite">
+    <img id="sticker" src="img/pusheen-corazon.png" alt="">
+    <div class="badges"><span id="bMem" hidden>M</span><span id="bAng">DEG</span></div>
+    <div id="expr"></div>
+    <div id="main">0</div>
+  </section>
+
+  <section id="teclado">
+    <div id="sci"></div>
+    <div id="basic"></div>
+  </section>
+
+  <aside id="hist" aria-hidden="true">
+    <div class="hist-cab">
+      <img src="img/pusheen-patitas.png" alt="">
+      <h2>Historial</h2>
+      <button id="histBorrar" class="chip" type="button">Borrar</button>
+      <button id="histCerrar" class="chip" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <ul id="histLista"></ul>
+    <p class="hist-pie">Hecha con mucho amor para usted 💗</p>
+  </aside>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

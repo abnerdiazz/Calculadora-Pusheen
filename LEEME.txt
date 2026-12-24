@@ -1,0 +1,19 @@
+CALCULADORA PUSHEEN 💗  (app instalable, funciona sin internet)
+
+SUBIR A GITHUB PAGES
+1) Suba TODO el contenido de esta carpeta a la raíz de un repositorio (index.html arriba).
+2) Settings -> Pages -> rama main, carpeta / (root).
+3) Abra el link. Para tener el ícono: Android (Chrome) menú ⋮ -> "Instalar app";
+   iPhone (Safari) Compartir -> "Añadir a pantalla de inicio".
+
+QUÉ HACE
+- Básica: + − × ÷, %, +/−, AC/C, decimales, "=" repetido, paréntesis.
+- Científica (botón fx, o girando el celular): 2nd, x² x³ xʸ eˣ 10ˣ, 1/x, raíces,
+  ln, log, x!, sin/cos/tan (y sus inversas), sinh/cosh/tanh, e, π, EE, Rand,
+  memoria (mc m+ m− mr), Deg/Rad y paréntesis.
+- Historial (🕐): toque una cuenta para reutilizar el resultado.
+- Deslice el dedo sobre la pantalla para borrar el último dígito.
+- En computadora también funciona con el teclado.
+- Cada vez que presiona "=" aparece un Pusheen distinto.
+
+Si cambia algún archivo, suba el número VERSION en sw.js para que se actualice.
